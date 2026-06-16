@@ -1,0 +1,4 @@
+tinytuya
+anthropic
+python-dotenv
+requests
