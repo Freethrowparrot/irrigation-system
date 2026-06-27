@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """
-Run this once to find your Tuya device ID and available data points (DPS).
-After running, copy the device ID into your .env file as TUYA_DEVICE_ID.
+Run this once to find your Tuya device IDs, local keys, and DPS codes.
+Copy the device ID and local key into LocalTuya in Home Assistant.
 """
 
 import os
-import json
 from dotenv import load_dotenv
 import tinytuya
 
@@ -32,17 +31,17 @@ else:
     for device in devices:
         print(f"\nName:      {device.get('name')}")
         print(f"Device ID: {device.get('id')}")
+        print(f"Local Key: {device.get('local_key', 'not found')}")
         print(f"Product:   {device.get('product_name', 'unknown')}")
         print(f"Online:    {device.get('online', False)}")
 
         device_id = device.get("id")
-        print(f"\nFetching status for {device_id}...")
         status = cloud.getstatus(device_id)
         if status and "result" in status:
-            print("DPS / data points:")
+            print("DPS codes:")
             for dp in status["result"]:
                 print(f"  code={dp.get('code')}  value={dp.get('value')}")
         else:
             print(f"  Could not retrieve status: {status}")
 
-print("\nDone. Copy your device ID above into .env as TUYA_DEVICE_ID=<id>")
+print("\nDone.")
